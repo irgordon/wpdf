@@ -1,15 +1,15 @@
-# Privacy and applicable obligations (PR)
+# Privacy and Legal Duties (PR)
 
 [Home](../../README.md) · [How to use WPDF](getting-started.md) · [References](references.md)
 
-These controls are application-agnostic and become more extensive only when relevant. The framework supports compliance but is not legal advice or a certification.
+Collect only the information the feature needs and protect it. These rules apply when relevant to the plugin. WPDF supports responsible handling of data, but it is not legal advice or a compliance certificate.
 
 | ID | Requirement |
 |---|---|
-| PR-01 | MUST identify personal and sensitive data handled, its purpose, retention, recipients, and access. Minimize collection. |
-| PR-02 | MUST document external transfers, analytics, tracking, or telemetry. Obtain appropriate permission or consent where required by policy, distribution rules, or law. |
-| PR-03 | MUST support applicable privacy disclosures, access/export, correction, and deletion requests. Integrate with native WordPress privacy tools when appropriate. |
-| PR-04 | MUST protect information during storage and transmission, with measures appropriate to sensitivity; avoid unnecessary personal information in logs or backups. |
-| PR-05 | MUST support accessible policy presentation and evidence of acceptance when the application needs it. Owners determine the content and legal applicability. |
-| PR-06 | MUST support applicable communications preferences and unsubscribe mechanisms when the plugin manages marketing communications. |
-| PR-07 | MUST identify any obligations that apply to the data and functionality before production use. Financial, health, tax, privacy, accessibility, and other sector or jurisdiction requirements are conditional, not assumed universal. |
+| PR-01 | MUST list the personal and sensitive data the plugin handles, why it is needed, how long it is kept, who receives it, and who can access it. Collect only what is needed. |
+| PR-02 | MUST document data sent outside the site, analytics, tracking, or usage reports. Get permission or consent when policy, distribution rules, or law require it. |
+| PR-03 | MUST support relevant privacy notices and requests to access, export, correct, or delete personal data. Use built-in WordPress privacy tools when appropriate. |
+| PR-04 | MUST protect stored data and data in transit based on how sensitive it is. Avoid unnecessary personal details in logs and backups. |
+| PR-05 | MUST support accessible policy displays and proof of acceptance where the feature needs it. Site owners decide the policy text and which laws apply. |
+| PR-06 | MUST support relevant contact preferences and opt-out tools when the plugin manages marketing messages. |
+| PR-07 | MUST identify rules that apply to the data and features before the plugin is used in production. Rules for finance, health, taxes, privacy, and accessibility vary by location and industry. |

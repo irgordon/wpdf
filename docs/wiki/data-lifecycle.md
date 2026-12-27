@@ -1,16 +1,18 @@
-# Data, persistence and lifecycle (DL)
+# Data and Plugin Lifecycle (DL)
 
 [Home](../../README.md) · [How to use WPDF](getting-started.md) · [References](references.md)
 
+Think about how data is stored, used, changed, and removed. A plugin should preserve data during failures and updates.
+
 | ID | Requirement |
 |---|---|
-| DL-01 | MUST define stored data, ownership, intended use, and required lifetime. Use native storage APIs where suitable; custom tables require justified access patterns. |
-| DL-02 | MUST maintain data integrity across operations and failures. Use appropriate unique constraints, controls for simultaneous requests, and database transactions when necessary and supported. |
-| DL-03 | MUST version persistent schema changes and make migrations safe to retry. Verify migration outcomes and provide recovery guidance for failures. |
-| DL-04 | MUST use true Unix timestamps or UTC-based stored datetimes where representing instants; use WordPress localization APIs for display. Preserve timezone and date-only semantics for calendar-based values when necessary. Do not treat timezone-adjusted current_time('timestamp') as a Unix timestamp. |
-| DL-05 | MUST keep activation predictable, avoid duplicating initialization, and handle dependencies safely. |
-| DL-06 | MUST stop or appropriately manage plugin-owned scheduled tasks at deactivation. Deactivation must not silently delete business or user data. |
-| DL-07 | MUST define uninstall and retention behavior. Remove temporary resources and honor authorized deletion and legally required retention; destructive cleanup must be documented. |
-| DL-08 | MUST handle recurring tasks with correct hook arguments, bounded work, duplicate prevention, and failure handling. Use real UTC timestamps for scheduling. |
-| DL-09 | MUST isolate multisite data and permissions when multisite is supported; explicitly declare limitations otherwise. |
-| DL-10 | MUST document backup and restoration implications for stored data, especially before destructive changes. |
+| DL-01 | MUST state what data the plugin stores, who owns it, why it is needed, and how long it is kept. Use built-in storage APIs when they fit. Explain why custom tables are needed and how they will be used. |
+| DL-02 | MUST keep data correct during actions and failures. When needed and supported, use unique data rules, controls for requests running at the same time, and database transactions. |
+| DL-03 | MUST track versions of database structure changes. Make upgrades safe to retry. Check that each upgrade worked and explain how to recover if it fails. |
+| DL-04 | MUST store points in time as true Unix timestamps or UTC dates and times. Use WordPress date tools to display them. Keep the right timezone and date-only values for calendar data when needed. Do not treat a timezone-adjusted current_time('timestamp') as a true Unix timestamp. |
+| DL-05 | MUST keep activation predictable. Do not set up the same resources twice. Handle required plugins and libraries safely. |
+| DL-06 | MUST stop or manage the plugin’s scheduled tasks when it is turned off. Do not silently delete business or user data. |
+| DL-07 | MUST define what happens to data when the plugin is removed and how long it is kept. Clear temporary data. Honor allowed deletion and legal retention rules. Document any cleanup that deletes data. |
+| DL-08 | MUST use the right hook arguments and work limits for repeat tasks. Prevent duplicate runs and handle failures. Schedule events using true UTC timestamps. |
+| DL-09 | MUST keep each site’s data and access rights separate if you support WordPress Multisite. If not, state the limits. |
+| DL-10 | MUST explain how to back up and restore plugin data, especially before changes that may delete it. |

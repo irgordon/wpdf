@@ -1,27 +1,33 @@
-# Security and automated abuse resilience (SE)
+# Security and Automated Abuse (SE)
 
 [Home](../../README.md) · [How to use WPDF](getting-started.md) · [References](references.md)
 
-Assume public-facing WordPress installations will receive automated login attempts, enumeration, malicious submissions, vulnerability probes, and misuse of computing resources. AI can increase the scale and adaptability of such activity; the underlying trust boundaries remain the same. Security is integrated into normal engineering rather than implemented as a separate enterprise platform.
+Public WordPress sites receive automated login attempts, probes, false form submissions, and other abuse. AI can make these attacks faster or easier to adapt. Basic safeguards still matter. Build them into normal development without adding a separate security system to every plugin.
 
 | ID | Requirement |
 |---|---|
-| SE-01 | MUST treat all external inputs as untrusted, including request data, uploads, callbacks, webhooks, third-party responses, and AI-generated content. Validate types, ranges, formats, sizes, and permitted values; sanitize accepted values as appropriate. |
-| SE-02 | MUST escape outputs at the point of rendering according to context, including HTML, attributes, URLs, and JavaScript; permit markup only through an appropriate allowlist. |
-| SE-03 | MUST use WordPress authentication and capability checks for privileged operations; verify record ownership, site scope, and object-level authorization where relevant. Deny unauthorized requests. |
-| SE-04 | MUST protect cookie-authenticated state-changing requests from CSRF using applicable WordPress mechanisms. Nonces supplement authorization; they do not establish identity, grant permissions, or prevent replay. |
-| SE-05 | MUST use parameterized database operations for variable SQL data, appropriate WordPress helpers, and allowlisted dynamic SQL structure. |
-| SE-06 | MUST authorize REST routes and privileged AJAX handlers explicitly. Public routes must be intentionally public, validate requests, and disclose only intended data. Use authentication methods appropriate to the caller. |
-| SE-07 | MUST restrict uploads, file paths, file sizes, types, outbound destinations, redirects, and execution boundaries as relevant; use platform-safe APIs and additional restrictions where needed. |
-| SE-08 | MUST protect secrets from repositories, public files, URLs, browser output, and logs. Never execute untrusted code or deserialize untrusted objects into executable behavior. |
-| SE-09 | MUST provide appropriate abuse safeguards for expensive or sensitive public endpoints, forms, and actions. Bound request size, concurrency, and work; avoid controls that unnecessarily block legitimate users or search crawlers. |
-| SE-10 | MUST validate external callbacks and payment/service notifications according to the provider contract, prevent duplicate important processing, and treat client claims as untrusted. |
-| SE-11 | MUST inventory and maintain runtime dependencies; review vulnerabilities and fix serious vulnerabilities that can be exploited before release. Use locked dependencies where dependency management applies. |
-| SE-12 | MUST protect sensitive errors and logs, expose useful administrative diagnostics, and document how security issues can be reported. |
-| SE-13 | MUST review AI-assisted code and changes using the same quality, security, license, and functional checks as other contributions. AI-generated code or scanner output does not constitute independent evidence of correctness. |
+| SE-01 | MUST treat all outside input as untrusted. This includes requests, uploads, callbacks, webhooks, responses from other services, and AI output. Check types, ranges, formats, sizes, and allowed values. Clean accepted input as needed. |
+| SE-02 | MUST escape output when displaying it. Use the right method for HTML, attributes, URLs, or JavaScript. Only allow markup that is on an approved list. |
+| SE-03 | MUST use WordPress sign-in and capability checks for protected actions. Check who owns the record, which site it belongs to, and whether the user may access that record when needed. Deny requests without permission. |
+| SE-04 | MUST protect actions that change data from cross-site request forgery (CSRF) when they use login cookies. Use the right WordPress tools. A nonce helps check the request but does not prove identity, grant access, or stop replay. |
+| SE-05 | MUST keep variable values separate from SQL statements through prepared queries or safe WordPress database helpers. Only allow approved table names, column names, and other variable SQL structure. |
+| SE-06 | MUST set clear access rules for REST routes and protected AJAX handlers. Make public routes public on purpose. Check input and return only data meant for public use. Use the right sign-in method for each caller. |
+| SE-07 | MUST restrict uploads, file paths, sizes, file types, outside request destinations, redirects, and what code can run when these features apply. Use safe WordPress APIs and extra checks as needed. |
+| SE-08 | MUST keep secrets out of repositories, public files, URLs, browser output, and logs. Never run untrusted code or restore untrusted serialized objects in a way that can run code. |
+| SE-09 | MUST guard costly or sensitive public actions, routes, and forms against abuse. Limit request size, tasks running at once, and work done. Avoid blocking real users or valid search crawlers without reason. |
+| SE-10 | MUST verify outside callbacks and payment or service notices as the provider requires. Stop important actions from running twice. Do not trust claims from a client alone. |
+| SE-11 | MUST track and maintain the libraries needed to run the plugin. Review known flaws and fix serious ones that can be exploited before release. Lock dependency versions where a package manager is used. |
+| SE-12 | MUST keep sensitive data out of visible errors and logs. Give admins useful details for finding problems. Explain how people can report security issues. |
+| SE-13 | MUST review AI-assisted changes using the same quality, security, license, and feature checks as other code. AI output or a scanner report alone is not proof that code works. |
 
-### Operator responsibilities
+## Site owner responsibilities
 
-The deployed site should use HTTPS, supported software, appropriate accounts and least privilege, strongly protected administrator authentication (including MFA through a reputable integration), backups, sensible login/form rate limits at the hosting or edge layer, monitoring, and timely patching. Protect or restrict unused authentication surfaces only after verifying integration compatibility. Bot challenges must be appropriate and accessible. Do not treat hidden login URLs, indiscriminate user-agent blocking, or robots.txt as security boundaries. Application plugins need not implement their own WAF, authentication system, or global traffic filtering.
+The site owner should use HTTPS, supported software, backups, and regular security updates. Give users only the permissions they need. Protect admin accounts with strong sign-in security, including multifactor authentication (MFA) through a trusted tool.
 
-If the application incorporates AI services, separately assess its data disclosure, output validation, and permission boundaries. Never allow generated content to directly authorize privileged actions, execute arbitrary code, or bypass WordPress permission checks.
+Set reasonable limits on login and form requests at the hosting or network edge. Watch for unusual behavior. Restrict unused sign-in methods only after checking that the site's features still work. Any bot challenge should be accessible and fit the risk.
+
+Hiding a login URL, blocking user-agent strings, or using robots.txt does not create an access barrier. A general plugin does not need to build its own web application firewall, login system, or traffic filter.
+
+## AI features
+
+If the plugin uses an AI service, check what data is sent, how output is checked, and what actions the service can affect. Generated text must never grant access, run arbitrary code, or bypass WordPress permission checks.

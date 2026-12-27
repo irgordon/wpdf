@@ -1,14 +1,16 @@
-# Functional correctness and usability (FU)
+# Functionality and Usability (FU)
 
 [Home](../../README.md) · [How to use WPDF](getting-started.md) · [References](references.md)
 
+Start with what the user needs to do. The plugin should complete the task, show clear feedback, and handle mistakes without losing data.
+
 | ID | Requirement |
 |---|---|
-| FU-01 | MUST implement defined operations, inputs, outputs, expected results, and relevant failure conditions. |
-| FU-02 | MUST provide actionable, accessible success, error, loading, and empty states where relevant. Do not silently report success when an operation fails. |
-| FU-03 | MUST prevent accidental duplication or destructive side effects in repeated submissions and critical operations. Use confirmation, correction, or recovery as appropriate. |
-| FU-04 | MUST maintain predictable behavior across supported mobile, desktop, keyboard, and touch workflows. |
-| FU-05 | SHOULD use familiar WordPress administration patterns and native browser controls where they meet requirements. This is interoperability guidance, not a prescribed aesthetic. |
-| FU-06 | MUST expose only settings needed for the functionality; safe defaults and understandable configuration must be provided. |
-| FU-07 | MUST make user-facing text translatable with appropriate WordPress APIs, use formatting that respects the language and region, and avoid prematurely loading translations. |
-| FU-08 | MUST define and validate meaningful changes between valid states for operations whose ordering affects data, access, or user outcomes. |
+| FU-01 | MUST define and implement what each feature does. State what goes in, what comes out, what success looks like, and what can go wrong. |
+| FU-02 | MUST give users clear, accessible feedback when work starts, succeeds, fails, or returns nothing. Do not report success if the action failed. |
+| FU-03 | MUST prevent accidental repeat actions and data loss during repeat submissions or important operations. Let users confirm, correct, or recover when needed. |
+| FU-04 | MUST work as expected across supported desktop and mobile devices. Include keyboard and touch use. |
+| FU-05 | SHOULD use familiar WordPress admin patterns and built-in browser controls when they meet the need. This helps users work with the platform. It does not set a visual style. |
+| FU-06 | MUST show only settings the feature needs. Use safe defaults and make settings easy to understand. |
+| FU-07 | MUST make text that users see translatable through WordPress APIs. Format dates and other values for the user’s language and region. Load translations at the right time. |
+| FU-08 | MUST define and check allowed changes in state when their order affects data, access, or user results. For example, an unpaid order cannot be marked as paid without proof. |
