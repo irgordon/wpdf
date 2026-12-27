@@ -27,6 +27,31 @@ WPDF is an independent guide informed by official documentation and web standard
 - [WordPress hardening](https://developer.wordpress.org/advanced-administration/security/hardening/)
 - [Brute-force protection](https://developer.wordpress.org/advanced-administration/security/brute-force/)
 
+## Modern WordPress APIs and development tools
+
+- [Block metadata](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/)
+- [Block deprecations](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-deprecation/)
+- [Interactivity API](https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/)
+- [Interactivity state and client navigation](https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/core-concepts/client-side-navigation/)
+- [Internationalization](https://developer.wordpress.org/plugins/internationalization/)
+- [WordPress 6.7 internationalization changes](https://make.wordpress.org/core/2024/10/21/i18n-improvements-6-7/)
+- [WordPress JavaScript tooling](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/)
+- [REST custom content types](https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-rest-api-support-for-custom-content-types/)
+- [REST field responses](https://developer.wordpress.org/rest-api/extending-the-rest-api/modifying-responses/)
+- [Abilities REST endpoints](https://developer.wordpress.org/apis/abilities-api/rest-api-endpoints/)
+- [Multisite site initialization](https://developer.wordpress.org/reference/hooks/wp_initialize_site/)
+- [Multisite site removal](https://developer.wordpress.org/reference/functions/wp_uninitialize_site/)
+- [Restore current site](https://developer.wordpress.org/reference/functions/restore_current_blog/)
+- [Option autoload settings](https://developer.wordpress.org/reference/functions/wp_set_option_autoload_values/)
+- [Rewrite rules](https://developer.wordpress.org/reference/classes/wp_rewrite/flush_rules/)
+- [Role permissions](https://developer.wordpress.org/reference/classes/wp_role/remove_cap/)
+- [WP-Cron](https://developer.wordpress.org/plugins/cron/)
+- [WP-CLI](https://developer.wordpress.org/cli/commands/)
+
+## Requirement terms
+
+- [IETF BCP 14](https://www.rfc-editor.org/info/bcp14/): [RFC 2119](https://www.rfc-editor.org/info/rfc2119/) and [RFC 8174](https://www.rfc-editor.org/info/rfc8174/)
+
 ## Accessibility and the web
 
 - [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) (normative accessibility standard)
@@ -50,6 +75,9 @@ These sources apply when the business and functionality fall within their scope.
 - [FTC: Protecting personal information](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business)
 - [FTC: CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)
 - [PCI Security Standards Council](https://www.pcisecuritystandards.org/)
+- [PCI SSC: Card verification codes](https://www.pcisecuritystandards.org/faqs/1319/)
+- [EU Cyber Resilience Act reporting](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)
+- [EU Cyber Resilience Act and open source](https://digital-strategy.ec.europa.eu/en/policies/cra-open-source)
 - [PCI SSC: SAQ A script eligibility](https://www.pcisecuritystandards.org/faqs/1588/)
 - [IRS recordkeeping](https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping)
 

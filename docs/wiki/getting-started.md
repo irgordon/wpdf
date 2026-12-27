@@ -13,13 +13,25 @@ WPDF helps you build a plugin that does its job well without adding needless com
 
 ## How to read requirements
 
-Each rule has an ID. Use it when writing tests or reviewing code.
+Each rule has an ID. Use it when writing tests or reviewing code. The capitalized words follow [BCP 14](https://www.rfc-editor.org/info/bcp14/) (RFC 2119 and RFC 8174). Lowercase words have their usual meaning.
 
 - **MUST:** Required when the rule applies.
-- **SHOULD:** Recommended. Explain any meaningful reason for doing it differently.
+- **MUST NOT:** Forbidden when the rule applies.
+- **SHOULD:** Recommended. Explain a meaningful reason for doing it differently.
+- **SHOULD NOT:** Usually avoid. Explain a meaningful reason for doing it.
 - **MAY:** Optional.
 
-A rule about payments does not apply to a plugin without payments. A rule about accessibility applies when the plugin creates an interface. Do not treat an untested requirement as passed.
+A rule about payments does not apply to a plugin without payments. A rule about accessibility applies when the plugin creates an interface. Do not treat an untested requirement as passed. If a rule has more than one clause, check each one. A recommended choice does not waive a mandatory clause. Use one piece of evidence for related rules when it covers them. Mark a whole rule NOT APPLICABLE only if none of its clauses apply. If only some apply, record which ones. For example, when a plugin uses no cache, the caching safeguards in PF-04 do not apply; still consider whether caching would help. A decision not to use caching does not waive safeguards if a cache is later added.
+
+## Choose a starting profile
+
+| Profile | Examples | Start with |
+|---|---|---|
+| 1. Core or utility | Admin tools, command-line tools, small integrations | WP, FU, SE, DL, VR; add AX for interfaces, PF for affected tasks, and PR or DS where relevant |
+| 2. Public or interactive | Blocks, shortcodes, public forms | Profile 1 plus relevant AX, PF, DS, PR |
+| 3. Commercial or sensitive | Payments, orders, memberships, sensitive data | Profile 1 or 2 plus TR for financial features and deeper checks where needed |
+
+A profile helps you decide where to start. It never waives an applicable rule. A small utility with an admin screen still needs accessibility checks. A free plugin that handles payments still needs transaction checks.
 
 ## Work with WordPress
 
@@ -29,7 +41,7 @@ Functionality, usability, and speed are key goals. Accessibility, security, comp
 
 ## Before release
 
-Use the [release checklist](release-checklist.md). Record test results, limits, and the exact version you checked. Install and test the same package you plan to distribute. Check the complete website where the plugin will be used.
+Use the [release checklist](release-checklist.md) and the [88-control assessment](88-control-checklist.md). Record results, limits, and the exact package you checked. Test a representative site first. Plan and record the live checks separately once deployed. See [Testing and Release](verification.md) for the two stages. The [common WordPress edge cases](common-edge-cases.md) page can help you spot issues when they apply.
 
 Plugin developers control their own software. Site owners control the active theme, hosting, content, and other installed plugins. Some outcomes, including full website accessibility and search performance, need both.
 

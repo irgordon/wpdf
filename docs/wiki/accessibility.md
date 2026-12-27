@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [How to use WPDF](getting-started.md) · [References](references.md)
 
-Make the plugin usable by people with disabilities. All plugin interfaces, including admin screens, must target WCAG 2.2 Level AA (Web Content Accessibility Guidelines). Full conformance depends on the complete pages and tasks on the live site.
+Make the plugin usable by people with disabilities. All plugin interfaces, including admin screens, need to target WCAG 2.2 Level AA (Web Content Accessibility Guidelines). Full conformance depends on the complete pages and tasks on the live site.
 
 | ID | Requirement |
 |---|---|

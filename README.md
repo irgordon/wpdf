@@ -4,13 +4,15 @@ WPDF is a practical guide for building WordPress plugins that work well, load fa
 
 The framework uses modern WordPress standards. It sets common rules for quality, security, accessibility, and compatibility. It does not require a specific design, library, or code structure.
 
-**Version:** v1.0.0
+**Version:** v1.0.1
 
 ## Start here
 
 - [How to Use WPDF](docs/wiki/getting-started.md)
 - [Engineering Examples: Good vs. Bad](docs/wiki/examples.md)
 - [Release Checklist](docs/wiki/release-checklist.md)
+- [88-Control Assessment](docs/wiki/88-control-checklist.md)
+- [Common WordPress Edge Cases](docs/wiki/common-edge-cases.md)
 
 ## Development guide
 
@@ -25,7 +27,7 @@ The framework uses modern WordPress standards. It sets common rules for quality,
 | [Privacy](docs/wiki/privacy.md) | Handle personal information responsibly. |
 | [Search and Discoverability](docs/wiki/discoverability.md) | Help search engines find and understand public pages. |
 | [Transactions](docs/wiki/transactions.md) | Keep financial records and payments safe. |
-| [Testing and Release](docs/wiki/verification.md) | Check a plugin before it reaches users. |
+| [Testing and Release](docs/wiki/verification.md) | Check a plugin before release and on the live site. |
 
 ## Project information
 
