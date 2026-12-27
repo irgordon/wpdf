@@ -209,11 +209,11 @@ This example belongs in the main plugin file and assumes the scheduled event has
 
 **Good:** Measure actual pages containing the feature on mobile and desktop. Test interactions, keyboard navigation, and errors. Review real-user data where available. Note changes from the starting measurement.
 
-**Check:** Save the tested URL, configuration, device, result, and known limitations. Test scores do not prove WCAG conformance or guarantee search rankings.
+**Check:** Save the tested URL, configuration, device, result, and known limitations. Test scores do not prove WCAG conformance or guarantee search rankings. Test before release on a representative site. Plan live checks under VR-10.
 
 [Web Vitals](https://web.dev/articles/vitals) · [PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about)
 
-## 11. Prevent double processing (FU-03, TR-04)
+## 11. Prevent double processing (FU-03, SE-10, TR-04)
 
 **Bad:** Record a purchase as paid based only on a browser return URL, or process the same payment notification twice.
 
