@@ -4,9 +4,9 @@ WPDF welcomes practical improvements from WordPress developers of all experience
 
 - Explain the problem and why it matters.
 - Keep guidance short, clear, and focused on WordPress.
-- Cite official WordPress or web standards when proposing a requirement.
+- Cite official WordPress or web standards when suggesting a new rule.
 - Avoid requiring particular frameworks, visual styles, vendors, or complex workflows when simpler options work.
-- Preserve existing control IDs. Propose new IDs for new requirements.
+- Keep existing rule IDs. Suggest new IDs for new rules.
 - Clearly mark unsafe examples and explain the better approach.
 - Review examples for correctness, accessibility, and security.
 
