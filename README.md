@@ -6,6 +6,8 @@ The framework uses modern WordPress standards. It sets common rules for quality,
 
 **Version:** v1.0.1
 
+[Download the WPDF v1.0.1 Handbook (PDF)](WPDF-1.0.1.pdf)
+
 ## Start here
 
 - [How to Use WPDF](docs/wiki/getting-started.md)
